@@ -1,4 +1,5 @@
 import streamlit as st
+import csv
 
 def show_feedback_form():
     st.title("SRIDOC Feedback Form")
@@ -19,7 +20,22 @@ def show_feedback_form():
         submit_feedback(feedback, rating, name, email)
 
 def submit_feedback(feedback, rating, name, email):
-    # Add your logic to handle the submitted feedback (e.g., store it in a database)
+    # Create a new row with feedback data
+    row = [feedback, rating, name, email]
+    
+    # Get the file path for 'feedbacks.csv'
+    file_path = 'feedbacks.csv'
+    
+    # Open the file in append mode (create a new file if it doesn't exist)
+    with open(file_path, 'a', newline='') as csvfile:
+        writer = csv.writer(csvfile)
+        
+        # If the file is new (no header row), write the header row
+        if csvfile.tell() == 0:
+            writer.writerow(['Feedback', 'Rating', 'Name', 'Email'])
+        
+        # Write the new feedback row
+        writer.writerow(row)
     st.success("Thank you for your feedback!")
 
 if __name__ == "__main__":
